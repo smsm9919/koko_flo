@@ -1,0 +1,19 @@
+
+<!doctype html><html lang="ar" dir="rtl"><head>{% include 'base_head.html' %}<title>دردشة — {{p.title}}</title></head>
+<body><div class="container">
+<h2>دردشة المنتج: {{p.title}}</h2>
+<div class="chat">
+  <div class="panel" id="chatPanel"></div>
+</div>
+<div class="row container">
+  <input id="msg" placeholder="اكتب رسالتك..."/><button class="btn" id="sendBtn">إرسال</button>
+</div>
+<script>
+const pid={{p.id}}; let since=null; const panel=document.getElementById('chatPanel'); const msg=document.getElementById('msg');
+async function fetchMessages(){ const url=new URL('/api/chat/fetch', location.origin); url.searchParams.set('pid', pid); if(since) url.searchParams.set('since', since);
+  const r=await fetch(url); const d=await r.json(); if(d.ok){ d.messages.forEach(m=>{ const div=document.createElement('div'); div.className='msg'+(m.me?' me':''); div.textContent=m.text; panel.appendChild(div); since=m.created_at; panel.scrollTop=panel.scrollHeight; }); } }
+setInterval(fetchMessages, 2000); fetchMessages();
+document.getElementById('sendBtn').addEventListener('click', async()=>{ const text=msg.value.trim(); if(!text) return; const fd=new FormData(); fd.append('pid', pid); fd.append('text', text);
+  const r=await fetch('/api/chat/send',{method:'POST', body: fd}); const d=await r.json(); if(d.ok){ msg.value=''; fetchMessages(); } });
+</script>
+</div></body></html>

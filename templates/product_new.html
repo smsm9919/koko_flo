@@ -1,0 +1,16 @@
+
+<!doctype html><html lang="ar" dir="rtl"><head>{% include 'base_head.html' %}<title>إضافة منتج</title></head>
+<body><div class="container"><h2>إضافة منتج</h2>
+<div class="notice">اضغط "رفع الصورة للسحابة" لرفع الصورة إلى التخزين الخارجي، ثم أرسل النموذج.</div>
+<form method="post">
+<label>العنوان</label><input name="title" required/>
+<label>الوصف</label><textarea name="description" rows="4"></textarea>
+<label>السعر (ج.م)</label><input name="price" type="number" step="0.01" required/>
+<label>الفئة</label><select name="category_id"><option value="">— اختر —</option>{% for c in categories %}<option value="{{c.id}}">{{c.name}}</option>{% endfor %}</select>
+<label>الصورة</label><input type="file" accept="image/*"/>
+<input type="hidden" name="image_url"/><input type="hidden" name="image_key"/>
+<button type="button" id="upload_s3_btn" class="btn">رفع الصورة للسحابة</button><span id="upload_s3_status"></span>
+<button type="submit" class="btn">حفظ المنتج</button>
+</form>
+<script src="/static/auto_s3.js"></script>
+</div></body></html>

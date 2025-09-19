@@ -1,0 +1,10 @@
+
+<!doctype html><html lang="ar" dir="rtl"><head>{% include 'base_head.html' %}<title>تعديل منتج</title></head>
+<body><div class="container"><h2>تعديل منتج #{{p.id}}</h2>
+<form method="post">
+<label>العنوان</label><input name="title" value="{{p.title}}"/>
+<label>السعر</label><input name="price" value="{{ '%.2f'|format(p.price) }}"/>
+<label>رابط الصورة</label><input name="image_url" value="{{p.image_url or ''}}"/>
+<button class="btn">حفظ</button>
+</form>
+</div></body></html>

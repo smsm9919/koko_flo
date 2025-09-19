@@ -1,0 +1,33 @@
+
+{% set logged = current_user.is_authenticated %}
+<!doctype html><html lang="ar" dir="rtl"><head>
+{% include 'base_head.html' %}
+<title>Flow Market</title></head>
+<body>
+<header class="header"><div class="container">
+  <div class="brand"><img src="/static/logo.svg"><h2>فلو ماركت</h2></div>
+  <nav>
+    <a class="btn" href="/">الرئيسية</a>
+    {% if logged %}
+      <a class="btn" href="/product/new">إضافة منتج</a>
+      <a class="btn" href="/admin">لوحة الإدارة</a>
+      <form action="/logout" method="post" style="display:inline"><button class="btn">خروج</button></form>
+    {% else %}
+      <a class="btn" href="/login">دخول</a>
+      <a class="btn" href="/register">تسجيل</a>
+    {% endif %}
+  </nav>
+</div></header>
+<main class="container">
+  <section class="grid">
+    {% for p in products %}
+    <a class="card" href="/product/{{p.id}}">
+      <img src="{{p.image_url or '/static/placeholder.svg'}}"/>
+      <h3>{{p.title}}</h3>
+      <div>{{ '%.2f'|format(p.price) }} ج.م — {{p.category.name if p.category else '-'}}</div>
+    </a>
+    {% else %}<div class="card">لا توجد منتجات بعد.</div>{% endfor %}
+  </section>
+</main>
+<footer>Flow Market ©</footer>
+</body></html>

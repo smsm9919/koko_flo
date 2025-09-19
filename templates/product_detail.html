@@ -1,0 +1,11 @@
+
+<!doctype html><html lang="ar" dir="rtl"><head>{% include 'base_head.html' %}<title>{{p.title}}</title></head>
+<body><div class="container">
+<div class="card">
+  <img src="{{p.image_url or '/static/placeholder.svg'}}" style="max-width:420px;border-radius:12px;border:1px solid #1f2937"/>
+  <h2>{{p.title}}</h2>
+  <div>{{ '%.2f'|format(p.price) }} ج.م — {{p.category.name if p.category else '-'}}</div>
+  <p>{{p.description}}</p>
+  {% if current_user.is_authenticated %}<a class="btn" href="/chat/{{p.id}}">مراسلة البائع</a>{% endif %}
+</div>
+</div></body></html>

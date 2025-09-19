@@ -1,0 +1,18 @@
+
+<!doctype html><html lang="ar" dir="rtl"><head>{% include 'base_head.html' %}<title>لوحة الإدارة</title></head>
+<body><div class="container">
+<h2>لوحة الإدارة — المنتجات</h2>
+<table class="table"><thead><tr><th>ID</th><th>عنوان</th><th>سعر</th><th>صورة</th><th>إجراءات</th></tr></thead>
+<tbody>
+{% for p in items %}
+<tr><td>{{p.id}}</td><td>{{p.title}}</td><td>{{ '%.2f'|format(p.price) }}</td>
+<td>{% if p.image_url %}<img src="{{p.image_url}}" width="80">{% endif %}</td>
+<td>
+  <a class="btn" href="{{ url_for('admin_edit', pid=p.id) }}">تعديل</a>
+  <form style="display:inline" method="post" action="{{ url_for('admin_delete', pid=p.id) }}" onsubmit="return confirm('حذف نهائي؟');">
+    <button class="btn danger">حذف</button>
+  </form>
+</td></tr>
+{% endfor %}
+</tbody></table>
+</div></body></html>
